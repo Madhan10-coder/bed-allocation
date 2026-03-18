@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Bed Allocation System (ML Powered)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="logo">
+                <i class="fa-solid fa-hospital-user"></i>
+                <h2>HealthAI</h2>
+            </div>
+            <nav>
+                <ul id="navMenu">
+                    <li class="active"><a href="#" data-target="view-dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+                    <li><a href="#" data-target="view-management"><i class="fa-solid fa-bed"></i> Bed Management</a></li>
+                    <li><a href="#" data-target="view-ml"><i class="fa-solid fa-brain"></i> ML Predictions</a></li>
+                    <li><a href="#" data-target="view-patients"><i class="fa-solid fa-clipboard-list"></i> Patients</a></li>
+                    <li><a href="#" data-target="view-settings"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                </ul>
+            </nav>
+            <div class="bottom-nav">
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=random" alt="User">
+                    <div>
+                        <p class="name">Admin</p>
+                        <p class="role">System Administrator</p>
+                    </div>
+                    <button class="logout-btn" id="logoutBtn" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <div class="header-titles">
+                    <h1 id="pageTitle">Overview Dashboard</h1>
+                    <p id="pageSubtitle">Real-time tracking powered by Predictive ML</p>
+                </div>
+                <div class="header-actions">
+                    <button id="allocateBtn" class="primary-btn"><i class="fa-solid fa-plus"></i> Allocate Bed</button>
+                    <div class="notification-icon">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="view-dashboard" class="spa-view active">
+
+            <!-- ML Insight Banner -->
+            <section class="ml-insight-banner glass-panel">
+                <div class="insight-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <div class="insight-text">
+                    <strong>AI Insight:</strong> Based on current admission trends, ICU bed demand is expected to rise by 15% within the next 12 hours. Consider preparing Ward B.
+                </div>
+            </section>
+
+            <!-- Statistics Cards -->
+            <section class="stats-grid">
+                <div class="stat-card glass-panel orange-glow">
+                    <div class="stat-icon"><i class="fa-solid fa-bed"></i></div>
+                    <div class="stat-info">
+                        <h3>Total Beds</h3>
+                        <p id="totalBedsVal">0</p>
+                    </div>
+                </div>
+                <div class="stat-card glass-panel green-glow">
+                    <div class="stat-icon"><i class="fa-solid fa-check-circle"></i></div>
+                    <div class="stat-info">
+                        <h3>Available</h3>
+                        <p id="availableBedsVal">0</p>
+                    </div>
+                </div>
+                <div class="stat-card glass-panel blue-glow">
+                    <div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                    <div class="stat-info">
+                        <h3>Reserved</h3>
+                        <p id="reservedBedsVal">0</p>
+                    </div>
+                </div>
+                <div class="stat-card glass-panel red-glow">
+                    <div class="stat-icon"><i class="fa-solid fa-hospital-user"></i></div>
+                    <div class="stat-info">
+                        <h3>Occupied</h3>
+                        <p id="occupiedBedsVal">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bed Map and Recent Allocations -->
+            <div class="content-grid">
+                <section class="bed-map-section glass-panel">
+                    <div class="section-header">
+                        <h2>Live Bed Map</h2>
+                        <div class="legend">
+                            <span class="legend-item"><span class="dot avail"></span> Available</span>
+                            <span class="legend-item"><span class="dot resrv"></span> Reserved</span>
+                            <span class="legend-item"><span class="dot occup"></span> Occupied</span>
+                        </div>
+                    </div>
+                    <div class="bed-grid" id="bedGrid">
+                        <!-- Dynamic beds generated by JS -->
+                    </div>
+                </section>
+
+                <section class="recent-allocations glass-panel">
+                    <div class="section-header">
+                        <h2>Recent Allocations</h2>
+                        <button class="view-all-btn">View All</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="allocationsTable">
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Bed No</th>
+                                    <th>Ward</th>
+                                    <th>Status</th>
+                                    <th>Time</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="allocationsList">
+                                <!-- Dynamic rows generated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+            </section> <!-- End Dashboard View -->
+
+            <!-- Bed Management View -->
+            <section id="view-management" class="spa-view">
+                <div class="glass-panel" style="padding: 24px;">
+                    <div class="section-header">
+                        <h2>All Beds Directory</h2>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Bed ID</th>
+                                    <th>Ward</th>
+                                    <th>Status</th>
+                                    <th>Assigned Patient</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fullBedsList">
+                                <!-- Generated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section> <!-- End Bed Management View -->
+
+            <!-- ML Predictions View -->
+            <section id="view-ml" class="spa-view">
+                <div class="glass-panel" style="padding: 24px;">
+                    <h2>Advanced AI Insights</h2>
+                    <p style="color: var(--text-secondary); margin-top: 10px;">Deep analytics and forecasting for the next 48 hours.</p>
+                    <div style="margin-top: 24px; padding: 20px; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 10px;"><i class="fa-solid fa-chart-line"></i> Influx Prediction Model</h3>
+                        <p>Based on local epidemiological data and current weather conditions (Heavy Rain predicted), the model anticipates a <strong>22% increase</strong> in Emergency Department visits starting tomorrow evening.</p>
+                        <br>
+                        <p><strong>Recommendation:</strong> Expedite discharges in the General Ward and keep at least 4 ICU beds on standby.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Patients View -->
+            <section id="view-patients" class="spa-view">
+                <div class="glass-panel" style="padding: 24px;">
+                    <h2>Admitted Patients Log</h2>
+                    <div class="table-responsive" style="margin-top: 20px;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Patient Name</th>
+                                    <th>Assigned Bed</th>
+                                    <th>Ward</th>
+                                    <th>Admission Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="patientsDirectoryList">
+                                <!-- Generated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings View -->
+            <section id="view-settings" class="spa-view">
+                <div class="glass-panel" style="padding: 24px; max-width: 500px;">
+                    <h2>System Settings</h2>
+                    <form style="margin-top: 20px;">
+                        <div class="form-group">
+                            <label>Admin Username</label>
+                            <input type="text" value="admin" disabled style="background: rgba(255,255,255,0.05);">
+                        </div>
+                        <div class="form-group">
+                            <label>System Auto-Discharge Threshold (Hours)</label>
+                            <input type="number" value="72">
+                        </div>
+                        <button type="button" class="primary-btn" onclick="document.getElementById('toastMsg').innerText='Settings saved!'; document.getElementById('toast').classList.add('show'); setTimeout(()=>document.getElementById('toast').classList.remove('show'), 3000);">Save Preferences</button>
+                    </form>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Allocation Modal -->
+    <div id="allocationModal" class="modal-overlay">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2 id="modalTitle">Allocate New Bed</h2>
+                <button class="close-modal" id="closeModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="allocationForm">
+                <div class="form-group" id="patientNameGroup">
+                    <label for="patientName">Patient Name</label>
+                    <input type="text" id="patientName" required placeholder="Enter patient name">
+                </div>
+                <div class="form-group" id="wardSelectGroup">
+                    <label for="wardSelect">Select Ward</label>
+                    <select id="wardSelect" required>
+                        <option value="General">General Ward</option>
+                        <option value="ICU">ICU</option>
+                        <option value="Emergency">Emergency</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="statusSelect">Allocation Status</label>
+                    <select id="statusSelect" required>
+                        <option value="Reserved">Reserve (Pending Arrival)</option>
+                        <option value="Occupied">Direct Admit (Occupied)</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="secondary-btn" id="cancelBtn">Cancel</button>
+                    <button type="button" class="danger-btn" id="dischargeBtn" style="display: none;">Discharge</button>
+                    <button type="submit" class="primary-btn" id="confirmBtn">Confirm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Feedback Toast -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-circle-check"></i> <span id="toastMsg">Action successful!</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

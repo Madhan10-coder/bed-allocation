@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - HealthAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-body">
+    <div class="login-container glass-panel">
+        <div class="logo login-logo">
+            <i class="fa-solid fa-hospital-user"></i>
+            <h2>HealthAI</h2>
+        </div>
+        <h3>Admin Portal</h3>
+        <p class="login-subtitle">Sign in to manage bed allocations</p>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" required placeholder="Enter admin username">
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required placeholder="Enter password">
+            </div>
+            <div id="loginError" class="error-msg" style="display: none; color: var(--color-occupied); margin-bottom: 15px; font-size: 14px;"></div>
+            <button type="submit" class="primary-btn w-100" id="loginBtn">Sign In <i class="fa-solid fa-arrow-right"></i></button>
+        </form>
+    </div>
+
+    <!-- Feedback Toast -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-circle-check"></i> <span id="toastMsg">Action successful!</span>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('loginError');
+            const btn = document.getElementById('loginBtn');
+            
+            errorDiv.style.display = 'none';
+            btn.innerHTML = 'Signing in... <i class="fa-solid fa-spinner fa-spin"></i>';
+
+            try {
+                const res = await fetch('http://localhost:3000/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    localStorage.setItem('healthAIToken', data.token);
+                    localStorage.setItem('healthAIUser', data.username);
+                    window.location.href = 'index.html';
+                } else {
+                    errorDiv.innerText = data.error || 'Login failed';
+                    errorDiv.style.display = 'block';
+                    btn.innerHTML = 'Sign In <i class="fa-solid fa-arrow-right"></i>';
+                }
+            } catch (err) {
+                errorDiv.innerText = 'Network error. Please try again.';
+                errorDiv.style.display = 'block';
+                btn.innerHTML = 'Sign In <i class="fa-solid fa-arrow-right"></i>';
+            }
+        });
+        
+        // Check if already logged in
+        if (localStorage.getItem('healthAIToken')) {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
